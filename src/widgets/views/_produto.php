@@ -23,7 +23,4 @@ $video = $produto['video_url'] . '#t=2';
         <?php endif; ?>
         <span class="st-produto-play" aria-hidden="true">&#9654;</span>
     </span>
-    <?php if ($adiar): ?>
-        <span class="st-produto-nome"><?= Html::encode($produto['nome']) ?></span>
-    <?php endif; ?>
 <?= Html::endTag('button') ?>

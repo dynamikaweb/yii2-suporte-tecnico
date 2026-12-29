@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Lista e janela de produtos sem título e sem nome: só as thumbs. O título continua disponível em `titulo`.
+- Thumbs menores, com mais produtos por linha.
+
 ## 1.1.0
 
 - Lista de produtos só com a thumb do vídeo; o nome, o resumo e o link aparecem ao abrir o vídeo.

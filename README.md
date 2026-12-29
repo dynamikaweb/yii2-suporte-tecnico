@@ -48,7 +48,7 @@ A lista mostra só a thumb de cada vídeo, e o clique abre o vídeo. Sem thumb c
 
 - `popup`: ao abrir a página, mostra os produtos numa janela. Padrão: `false`.
 - `popupIntervalo`: dias até a janela aparecer de novo. Padrão: `15`.
-- `titulo`: título da lista e da janela.
+- `titulo`: título da lista e da janela. Padrão: sem título, só as thumbs.
 
 Quem marca "Não quero mais visualizar" não vê mais a janela. A escolha vale por usuário e fica guardada no navegador.
 

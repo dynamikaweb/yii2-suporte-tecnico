@@ -8,7 +8,7 @@ use yii\base\Widget;
 
 class Produtos extends Widget
 {
-    public $titulo = 'Conheça nossos produtos';
+    public $titulo = '';
 
     public $produtos;
 

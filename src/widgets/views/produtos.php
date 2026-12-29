@@ -8,8 +8,10 @@ $this->registerCss(file_get_contents($pasta . '/produtos.css'), [], 'st-produtos
 $this->registerJs(file_get_contents($pasta . '/produtos.js'), View::POS_END, 'st-produtos');
 ?>
 
-<section class="st-produtos" id="<?= $id ?>">
-    <h4 class="st-produtos-titulo"><?= Html::encode($titulo) ?></h4>
+<section class="st-produtos" id="<?= $id ?>" aria-label="<?= Html::encode($titulo ?: 'Produtos') ?>">
+    <?php if ($titulo): ?>
+        <h4 class="st-produtos-titulo"><?= Html::encode($titulo) ?></h4>
+    <?php endif; ?>
     <div class="st-produtos-lista">
         <?php foreach ($produtos as $produto): ?>
             <?= $this->render('_produto', ['produto' => $produto, 'adiar' => false]) ?>
@@ -19,7 +21,7 @@ $this->registerJs(file_get_contents($pasta . '/produtos.js'), View::POS_END, 'st
     <?php if ($popup): ?>
         <?= Html::beginTag('dialog', [
             'class' => 'st-janela st-produtos-popup',
-            'aria-label' => $titulo,
+            'aria-label' => $titulo ?: 'Produtos',
             'data-chave' => 'st-produtos-' . $usuario,
             'data-intervalo' => $intervalo,
         ]) ?>
