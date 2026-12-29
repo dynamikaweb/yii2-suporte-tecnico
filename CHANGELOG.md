@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Thumbs maiores: 3 por linha no computador, 2 na janela e 1 no celular.
+
 ## 1.1.1
 
 - Lista e janela de produtos sem título e sem nome: só as thumbs. O título continua disponível em `titulo`.
