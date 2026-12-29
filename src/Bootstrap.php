@@ -7,9 +7,6 @@ use yii\base\BootstrapInterface;
 use yii\console\Application as ConsoleApplication;
 use yii\console\controllers\MigrateController;
 
-/**
- * Registra o módulo no painel e a migration no console, sem configuração no projeto.
- */
 class Bootstrap implements BootstrapInterface
 {
     public function bootstrap($app)

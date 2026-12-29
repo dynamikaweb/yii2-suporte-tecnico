@@ -1,0 +1,21 @@
+.st-fechar { margin: 0 0 0 auto; padding: 0 .25rem; border: 0; background: none; color: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1; opacity: .7; cursor: pointer; }
+.st-fechar:hover, .st-fechar:focus { opacity: 1; }
+.input-group > .input-group-prepend, .input-group > .input-group-append { display: flex; }
+.input-group > .input-group-prepend { margin-right: -1px; }
+.input-group > .input-group-append { margin-left: -1px; }
+.input-group > .input-group-prepend > * { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.input-group > .input-group-append > * { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.st-form .form-group { margin-bottom: 1rem; }
+.st-form .has-error .help-block { color: #dc3545; font-size: .875em; }
+.st-form .has-error .form-control { border-color: #dc3545; }
+.st-atalho { display: block; height: 100%; padding: 14px; border-radius: 4px; color: #fff; }
+.st-atalho h3 { margin: 0 0 8px; color: inherit; font-size: clamp(1.1rem, 5vw, 2.2rem); font-weight: 700; }
+.st-atalho p { margin: 0; color: inherit; }
+.st-atalho-novo { background: #d81b60; }
+.st-atalho-chamados { background: #17a2b8; }
+.st-atalho-aulas { background: #28a745; }
+.st-atalho-manuais { background: #ffc107; }
+.st-aviso { padding: 1rem; border-radius: 4px; }
+.st-video { display: block; width: 100%; max-width: 1100px; max-height: 75vh; margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
+.st-documento { display: block; width: 100%; height: 75vh; }
+.st-acoes { gap: 10px; }

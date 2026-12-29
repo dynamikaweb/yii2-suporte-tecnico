@@ -3,12 +3,6 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\ActiveForm;
 
-/** @var yii\web\View $this */
-/** @var dynamikasolucoesweb\suporte\models\Filtro $filtro */
-/** @var yii\data\ArrayDataProvider $dataProvider */
-/** @var array $categorias */
-/** @var array $prioridades */
-
 $this->title = 'Chamados Técnicos';
 $this->params['breadcrumbs'][] = ['label' => 'Suporte Técnico', 'url' => ['inicio/index']];
 $this->params['breadcrumbs'][] = $this->title;
@@ -28,7 +22,7 @@ $this->registerCss("
     }
 
     .pagination {
-        gap: 4px; /* Espaçamento entre os botões */
+        gap: 4px;
         margin-bottom: 0;
     }
 
@@ -36,7 +30,7 @@ $this->registerCss("
         color: #17a2b8;
         background-color: #ffffff;
         border: 1px solid #dee2e6;
-        border-radius: 6px !important; /* Cantos levemente arredondados */
+        border-radius: 6px !important;
         padding: 6px 12px;
         font-weight: 600;
         font-size: 0.85rem;
@@ -59,7 +53,6 @@ $this->registerCss("
         box-shadow: 0 2px 6px rgba(46, 191, 216, 0.35);
     }
 
-    /* Estado Desabilitado (Primeira/Última quando indisponível) */
     .pagination .page-item.disabled .page-link {
         color: #94a3b8 !important;
         background-color: #f8fafc !important;
@@ -74,11 +67,11 @@ $this->registerCss("
 <div class="chamado-index">
     <div class="card card-outline card-info shadow-sm mb-4">
         <div class="card-header d-flex align-items-center justify-content-between">
-            <h5 class="card-title font-weight-bold text-dark mb-0">
-                <i class="fas fa-filter mr-1 text-info"></i> Filtrar Chamados
+            <h5 class="card-title font-weight-bold fw-bold text-dark mb-0">
+                <i class="fas fa-filter mr-1 me-1 text-info"></i> Filtrar Chamados
             </h5>
-            <button type="button" class="btn btn-info font-weight-bold shadow-sm" data-toggle="modal" data-target="#modalNovoChamado">
-                <i class="fas fa-plus-circle mr-1"></i> Novo Chamado
+            <button type="button" class="btn btn-info font-weight-bold fw-bold shadow-sm text-nowrap" data-toggle="modal" data-bs-toggle="modal" data-target="#modalNovoChamado" data-bs-target="#modalNovoChamado">
+                <i class="fas fa-plus-circle mr-1 me-1"></i> Novo Chamado
             </button>
         </div>
 
@@ -103,16 +96,16 @@ $this->registerCss("
                     <div class="col-md-4 mb-3 mb-md-0">
                         <?= Html::activeDropDownList($filtro, 'categoria', $categorias, [
                             'prompt' => 'Todas as Categorias',
-                            'class' => 'form-control custom-select',
+                            'class' => 'form-control custom-select form-select',
                         ]) ?>
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
                         <div class="btn-group w-100">
-                            <?= Html::submitButton('<i class="fas fa-filter mr-1"></i> Filtrar', [
-                                'class' => 'btn btn-info font-weight-bold text-nowrap px-2',
+                            <?= Html::submitButton('<i class="fas fa-filter mr-1 me-1"></i> Filtrar', [
+                                'class' => 'btn btn-info font-weight-bold fw-bold text-nowrap px-2',
                             ]) ?>
-                            <?= Html::a('<i class="fas fa-times text-muted"></i>', ['index'], [
-                                'class' => 'btn btn-default',
+                            <?= Html::a('<i class="fas fa-times"></i>', ['index'], [
+                                'class' => 'btn btn-secondary',
                                 'title' => 'Limpar Filtros',
                             ]) ?>
                         </div>
@@ -146,7 +139,7 @@ $this->registerCss("
                     'headerOptions' => ['style' => 'width: 120px;', 'class' => 'text-center'],
                     'contentOptions' => ['class' => 'text-center'],
                     'value' => function ($model) {
-                        return '<span class="badge badge-light border text-dark badge-protocolo"><i class="fas fa-hashtag text-muted mr-1"></i>' . Html::encode($model['protocolo']) . '</span>';
+                        return '<span class="badge badge-light bg-light border text-dark badge-protocolo"><i class="fas fa-hashtag text-muted mr-1 me-1"></i>' . Html::encode($model['protocolo']) . '</span>';
                     },
                 ],
                 [
@@ -159,10 +152,10 @@ $this->registerCss("
 
                         $badgeNova = '';
                         if ($hasNova) {
-                            $badgeNova = ' <span class="badge badge-danger text-white font-weight-bold ml-2 pulse-badge" title="Há uma nova resposta no chamado!"><i class="fas fa-bell mr-1"></i> Nova mensagem</span>';
+                            $badgeNova = ' <span class="badge badge-danger bg-danger text-white font-weight-bold fw-bold ml-2 ms-2 pulse-badge" title="Há uma nova resposta no chamado!"><i class="fas fa-bell mr-1 me-1"></i> Nova mensagem</span>';
                         }
 
-                        return '<div class="font-weight-bold text-dark d-inline-flex align-items-center">' . $titulo . $badgeNova . '</div>';
+                        return '<div class="font-weight-bold fw-bold text-dark d-inline-flex align-items-center">' . $titulo . $badgeNova . '</div>';
                     },
                 ],
                 [
@@ -171,7 +164,7 @@ $this->registerCss("
                     'format' => 'raw',
                     'value' => function ($model) {
                         $categoria = Html::encode($model['nome_categoria'] ?? 'Geral');
-                        return '<span class="badge badge-light border text-secondary px-2 py-1"><i class="fas fa-folder mr-1"></i>' . $categoria . '</span>';
+                        return '<span class="badge badge-light bg-light border text-secondary px-2 py-1"><i class="fas fa-folder mr-1 me-1"></i>' . $categoria . '</span>';
                     },
                 ],
                 [
@@ -179,7 +172,7 @@ $this->registerCss("
                     'format' => 'raw',
                     'value' => function ($model) {
                         if (empty($model['atendido_por'])) {
-                            return '<span class="text-muted small"><i class="fas fa-user-clock mr-2"></i>Aguardando</span>';
+                            return '<span class="text-muted small"><i class="fas fa-user-clock mr-2 me-2"></i>Aguardando</span>';
                         }
 
                         $nome = Html::encode($model['atendido_por']);
@@ -187,14 +180,14 @@ $this->registerCss("
 
                         if ($avatarUrl) {
                             $avatar = Html::img($avatarUrl, [
-                                'class' => 'rounded-circle mr-2 shadow-sm',
+                                'class' => 'rounded-circle mr-2 me-2 shadow-sm',
                                 'style' => 'width: 24px; height: 24px; object-fit: cover;',
                                 'alt' => $nome,
                             ]);
-                            return '<div class="d-inline-flex align-items-center small font-weight-bold text-dark">' . $avatar . $nome . '</div>';
+                            return '<div class="d-inline-flex align-items-center small font-weight-bold fw-bold text-dark">' . $avatar . $nome . '</div>';
                         }
 
-                        return '<span class="small font-weight-bold text-dark"><i class="fas fa-user-circle text-muted mr-1"></i>' . $nome . '</span>';
+                        return '<span class="small font-weight-bold fw-bold text-dark"><i class="fas fa-user-circle text-muted mr-1 me-1"></i>' . $nome . '</span>';
                     },
                 ],
                 [
@@ -224,8 +217,8 @@ $this->registerCss("
                     'template' => '{view}',
                     'buttons' => [
                         'view' => function ($url, $model) {
-                            return Html::a('<i class="fas fa-eye mr-1"></i>', ['view', 'id' => $model['id']], [
-                                'class' => 'btn btn-sm btn-info font-weight-bold shadow-sm rounded-pill px-3',
+                            return Html::a('<i class="fas fa-eye mr-1 me-1"></i>', ['view', 'id' => $model['id']], [
+                                'class' => 'btn btn-sm btn-info font-weight-bold fw-bold shadow-sm rounded-pill px-3',
                                 'title' => 'Visualizar Chamado',
                             ]);
                         },

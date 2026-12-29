@@ -5,11 +5,6 @@ use yii\helpers\Url;
 use yii\widgets\ActiveForm;
 use kartik\file\FileInput;
 
-/** @var yii\web\View $this */
-/** @var dynamikasolucoesweb\suporte\models\Chamado $model */
-/** @var array $categorias */
-/** @var array $prioridades */
-
 $editor = $this->context->module->editor;
 ?>
 
@@ -17,10 +12,10 @@ $editor = $this->context->module->editor;
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header bg-info text-white">
-                <h5 class="modal-title font-weight-bold" id="modalNovoChamadoLabel">
-                    <i class="fas fa-headset mr-1"></i> Abrir Chamado Técnico
+                <h5 class="modal-title font-weight-bold fw-bold" id="modalNovoChamadoLabel">
+                    <i class="fas fa-headset mr-1 me-1"></i> Abrir Chamado Técnico
                 </h5>
-                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fechar">
+                <button type="button" class="st-fechar text-white" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Fechar">
                     <span aria-hidden="true">×</span>
                 </button>
             </div>
@@ -28,12 +23,12 @@ $editor = $this->context->module->editor;
                 'id' => 'formNovoChamado',
                 'action' => Url::to(['chamado/create']),
                 'method' => 'post',
-                'options' => ['enctype' => 'multipart/form-data'],
+                'options' => ['enctype' => 'multipart/form-data', 'class' => 'st-form'],
             ]); ?>
                 <div class="modal-body">
-                    <div class="callout callout-info bg-light mb-3" style="background-color: #f8f9fa !important;">
-                        <h6 class="font-weight-bold text-dark mb-1">
-                            <i class="fas fa-info-circle text-info mr-1"></i> Canal Oficial de Atendimento
+                    <div class="st-aviso bg-light mb-3" style="background-color: #f8f9fa !important;">
+                        <h6 class="font-weight-bold fw-bold text-dark mb-1">
+                            <i class="fas fa-info-circle text-info mr-1 me-1"></i> Canal Oficial de Atendimento
                         </h6>
                         <p class="mb-1 text-secondary small">
                             Solicitações por e-mail ou Telefone/WhatsApp não são recebidas pelo suporte.
@@ -59,13 +54,13 @@ $editor = $this->context->module->editor;
                         <div class="col-md-6 mb-1">
                             <?= $form->field($model, 'id_chamado_categoria')->dropDownList($categorias, [
                                 'prompt' => 'Selecione uma categoria',
-                                'class' => 'form-control custom-select'
+                                'class' => 'form-control custom-select form-select'
                             ]) ?>
                         </div>
                         <div class="col-md-6 mb-1">
                             <?= $form->field($model, 'prioridade')->dropDownList($prioridades, [
                                 'prompt' => 'Selecione a prioridade',
-                                'class' => 'form-control custom-select'
+                                'class' => 'form-control custom-select form-select'
                             ]) ?>
                         </div>
                     </div>
@@ -107,9 +102,9 @@ $editor = $this->context->module->editor;
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                    <?= Html::submitButton('<i class="fas fa-paper-plane mr-1"></i> Abrir Chamado', [
-                        'class' => 'btn btn-info px-4 font-weight-bold'
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal">Cancelar</button>
+                    <?= Html::submitButton('<i class="fas fa-paper-plane mr-1 me-1"></i> Abrir Chamado', [
+                        'class' => 'btn btn-info px-4 font-weight-bold fw-bold'
                     ]) ?>
                 </div>
             <?php ActiveForm::end(); ?>

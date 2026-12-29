@@ -6,9 +6,6 @@ use Yii;
 use yii\base\Model;
 use yii\db\Query;
 
-/**
- * Credenciais da API, gravadas na tabela configuracao do projeto.
- */
 class Configuracao extends Model
 {
     public $url;

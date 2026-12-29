@@ -1,13 +1,9 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\ActiveForm;
 use yii\widgets\LinkPager;
-
-/** @var yii\web\View $this */
-/** @var dynamikasolucoesweb\suporte\models\Filtro $filtro */
-/** @var yii\data\ArrayDataProvider $dataProvider */
-/** @var array $categorias */
 
 $this->title = 'Manuais e Guias';
 $this->params['breadcrumbs'][] = ['label' => 'Suporte Técnico', 'url' => ['inicio/index']];
@@ -112,8 +108,8 @@ $manuais = $dataProvider->getModels();
 <div class="manual-index">
     <div class="card card-outline card-warning shadow-sm mb-4">
         <div class="card-header">
-            <h5 class="card-title font-weight-bold text-dark mb-0">
-                <i class="fas fa-filter mr-1 text-warning"></i> Filtrar Conteúdos
+            <h5 class="card-title font-weight-bold fw-bold text-dark mb-0">
+                <i class="fas fa-filter mr-1 me-1 text-warning"></i> Filtrar Conteúdos
             </h5>
         </div>
         <div class="card-body">
@@ -138,17 +134,17 @@ $manuais = $dataProvider->getModels();
                     <div class="col-md-4 mb-3 mb-md-0">
                         <?= Html::activeDropDownList($filtro, 'categoria', $categorias, [
                             'prompt' => 'Todas as Categorias',
-                            'class' => 'form-control custom-select',
+                            'class' => 'form-control custom-select form-select',
                             'id' => 'categoria',
                         ]) ?>
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
                         <div class="btn-group w-100">
-                            <?= Html::submitButton('<i class="fas fa-filter mr-1"></i> Filtrar', [
-                                'class' => 'btn btn-warning font-weight-bold text-dark'
+                            <?= Html::submitButton('<i class="fas fa-filter mr-1 me-1"></i> Filtrar', [
+                                'class' => 'btn btn-warning font-weight-bold fw-bold text-dark text-nowrap px-2'
                             ]) ?>
-                            <?= Html::a('<i class="fas fa-times text-muted"></i>', ['index'], [
-                                'class' => 'btn btn-default',
+                            <?= Html::a('<i class="fas fa-times"></i>', ['index'], [
+                                'class' => 'btn btn-secondary',
                                 'title' => 'Limpar Filtros'
                             ]) ?>
                         </div>
@@ -158,10 +154,10 @@ $manuais = $dataProvider->getModels();
         </div>
     </div>
     <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="margin-top: 40px;">
-        <h4 class="font-weight-bold text-dark mb-0 d-flex align-items-center">
-            <i class="fas fa-book-open text-warning mr-2"></i> Documentação e Manuais Técnicos
+        <h4 class="font-weight-bold fw-bold text-dark mb-0 d-flex align-items-center">
+            <i class="fas fa-book-open text-warning mr-2 me-2"></i> Documentação e Manuais Técnicos
         </h4>
-        <span class="badge badge-secondary px-3 py-2 font-weight-normal">
+        <span class="badge badge-secondary bg-secondary px-3 py-2 font-weight-normal fw-normal">
             Total: <?= $dataProvider->getTotalCount() ?> manuais encontrados
         </span>
     </div>
@@ -172,7 +168,6 @@ $manuais = $dataProvider->getModels();
                     if ($manual === null) continue;
                     $nomeCategoria = $manual['nome_categoria'] ?? null;
                     $documentoUrl = !empty($manual['documento_url']) ? $manual['documento_url'] : null;
-                    $modalId = 'modalManual' . $manual['id'];
                     $nomeManual = Html::encode($manual['nome']);
                     $descricaoManual = Html::encode($manual['descricao'] ?? 'Sem descrição informada.');
                 ?>
@@ -182,21 +177,21 @@ $manuais = $dataProvider->getModels();
                             <div class="manual-icon-box bg-warning-light text-warning">
                                 <i class="fas fa-file-pdf fa-2x"></i>
                             </div>
-                            <div class="text-right">
-                                <span class="badge badge-dark font-weight-normal px-2 py-1">
-                                    <i class="fas fa-file-alt mr-1"></i> PDF
+                            <div class="text-right text-end">
+                                <span class="badge badge-dark bg-dark font-weight-normal fw-normal px-2 py-1">
+                                    <i class="fas fa-file-alt mr-1 me-1"></i> PDF
                                 </span>
                             </div>
                         </div>
                         <div class="card-body d-flex flex-column px-4">
                             <?php if ($nomeCategoria): ?>
                                 <div class="mb-2">
-                                    <span class="badge badge-warning text-dark px-2 py-1">
-                                        <i class="fas fa-folder mr-1"></i> <?= Html::encode($nomeCategoria) ?>
+                                    <span class="badge badge-warning bg-warning text-dark px-2 py-1">
+                                        <i class="fas fa-folder mr-1 me-1"></i> <?= Html::encode($nomeCategoria) ?>
                                     </span>
                                 </div>
                             <?php endif; ?>
-                            <h5 class="card-title font-weight-bold text-dark mt-1 mb-2">
+                            <h5 class="card-title font-weight-bold fw-bold text-dark mt-1 mb-2">
                                 <?= $nomeManual ?>
                             </h5>
                             <p class="card-text text-muted small flex-grow-1 card-description-text">
@@ -206,14 +201,14 @@ $manuais = $dataProvider->getModels();
                         <div class="card-footer bg-white border-top-0 pt-0 pb-4 px-4">
                             <div class="btn-group w-100">
                                 <?php if ($documentoUrl): ?>
-                                    <button type="button" class="btn btn-manual-view" data-toggle="modal" data-target="#<?= $modalId ?>">
-                                        <i class="fas fa-eye mr-1 text-warning"></i> Visualizar
-                                    </button>
-                                    <a href="<?= Html::encode($documentoUrl) ?>" target="_blank" download class="btn btn-warning font-weight-bold text-dark" title="Baixar Arquivo">
-                                        <i class="fas fa-download mr-1"></i> Baixar
+                                    <a href="<?= Url::to(['view', 'id' => $manual['id']]) ?>" class="btn btn-manual-view text-nowrap px-2">
+                                        <i class="fas fa-eye mr-1 me-1 text-warning"></i> Visualizar
+                                    </a>
+                                    <a href="<?= Html::encode($documentoUrl) ?>" target="_blank" download class="btn btn-warning font-weight-bold fw-bold text-dark text-nowrap px-2" title="Baixar Arquivo">
+                                        <i class="fas fa-download mr-1 me-1"></i> Baixar
                                     </a>
                                 <?php else: ?>
-                                    <button type="button" class="btn btn-block btn-secondary disabled" disabled>
+                                    <button type="button" class="btn w-100 btn-secondary disabled" disabled>
                                         Documento indisponível
                                     </button>
                                 <?php endif; ?>
@@ -221,38 +216,6 @@ $manuais = $dataProvider->getModels();
                         </div>
                     </div>
                 </div>
-                <?php if ($documentoUrl): ?>
-                    <div class="modal fade" id="<?= $modalId ?>" tabindex="-1" role="dialog" aria-hidden="true">
-                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header bg-warning text-dark">
-                                    <h5 class="modal-title font-weight-bold">
-                                        <i class="fas fa-book-reader mr-1"></i> <?= $nomeManual ?>
-                                    </h5>
-                                    <button type="button" class="close text-dark" data-dismiss="modal" aria-label="Fechar">
-                                        <span aria-hidden="true">×</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="embed-responsive embed-responsive-16by9 bg-dark rounded mb-3" style="min-height: 500px;">
-                                        <embed src="<?= Html::encode($documentoUrl) ?>" type="application/pdf" class="embed-responsive-item" width="100%" height="100%" />
-                                    </div>
-                                    <?php if ($nomeCategoria): ?>
-                                        <div class="d-flex justify-content-between align-items-center text-muted small">
-                                            <span><i class="fas fa-folder mr-1"></i> <strong>Categoria:</strong> <?= Html::encode($nomeCategoria) ?></span>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="modal-footer">
-                                    <a href="<?= Html::encode($documentoUrl) ?>" target="_blank" download class="btn btn-warning text-dark font-weight-bold">
-                                        <i class="fas fa-download mr-1"></i> Baixar PDF
-                                    </a>
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <?php endif; ?>
             <?php endforeach; ?>
         <?php else: ?>
             <div class="col-12 text-center py-5 d-flex align-items-center justify-content-center flex-column">

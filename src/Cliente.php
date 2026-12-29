@@ -9,9 +9,6 @@ use yii\httpclient\CurlTransport;
 use yii\httpclient\Response;
 use yii\web\UploadedFile;
 
-/**
- * Cliente da API da Dynamika: login, token em cache por conta e nova tentativa quando o token é recusado.
- */
 class Cliente extends BaseObject
 {
     public string $url = '';
@@ -43,9 +40,6 @@ class Cliente extends BaseObject
         return $this->dados($resposta, [404]);
     }
 
-    /**
-     * @param UploadedFile[] $arquivos
-     */
     public function post(string $caminho, array $dados = [], array $arquivos = []): array
     {
         return $this->dados($this->enviar('POST', $caminho, $dados, $arquivos), [404, 422]);

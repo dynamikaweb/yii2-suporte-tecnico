@@ -5,9 +5,6 @@ namespace dynamikasolucoesweb\suporte;
 use Yii;
 use yii\data\ArrayDataProvider;
 
-/**
- * Tudo o que o suporte técnico faz, para usar nos controllers, em widgets ou em jobs.
- */
 class SuporteTecnico
 {
     public function __construct(private Cliente $api)
@@ -19,9 +16,6 @@ class SuporteTecnico
         return $this->api->configurado();
     }
 
-    /**
-     * @return array{banners: array, avisos: array, chamados: array, produtos: array}
-     */
     public function inicio(): array
     {
         $r = $this->api->get('suporte/inicio');
@@ -34,9 +28,6 @@ class SuporteTecnico
         ];
     }
 
-    /**
-     * @return array{categorias: array, prioridades: array} opções para abrir chamado
-     */
     public function opcoes(): array
     {
         return Yii::$app->cache->getOrSet($this->chave('opcoes'), function () {
@@ -61,6 +52,16 @@ class SuporteTecnico
         return $this->listar('video-aula/index', 'VideoAulaSearch', 'id_video_aula_categoria', $filtros);
     }
 
+    public function manual(int $id): ?array
+    {
+        return $this->buscar('manual/index', 'TreinamentoSearch', $id);
+    }
+
+    public function videoAula(int $id): ?array
+    {
+        return $this->buscar('video-aula/index', 'VideoAulaSearch', $id);
+    }
+
     public function chamado(int $id): ?array
     {
         return $this->api->get('chamado/view', ['id' => $id])['chamado'] ?? null;
@@ -76,9 +77,6 @@ class SuporteTecnico
         return $this->api->post("chamado/update?id={$id}", ['descricao' => $descricao], $arquivos);
     }
 
-    /**
-     * Produtos com vídeo de apresentação, em cache. Com a API fora do ar devolve vazio, sem travar a página.
-     */
     public function produtos(): array
     {
         if (!$this->configurado()) {
@@ -108,6 +106,17 @@ class SuporteTecnico
         return $produtos;
     }
 
+    private function buscar(string $caminho, string $modelo, int $id): ?array
+    {
+        foreach ($this->api->get($caminho, [$modelo => ['id' => $id]])['data'] ?? [] as $item) {
+            if ((int) ($item['id'] ?? 0) === $id) {
+                return $item;
+            }
+        }
+
+        return null;
+    }
+
     private function listar(string $caminho, string $modelo, string $campoCategoria, array $filtros): array
     {
         $pagina = max(1, (int) ($filtros['page'] ?? 1));
@@ -122,7 +131,6 @@ class SuporteTecnico
         $porPagina = max(1, (int) ($r['pagination']['perPage'] ?? 20));
         $inicio = ((int) ($r['pagination']['currentPage'] ?? 1) - 1) * $porPagina;
 
-        // O ArrayDataProvider fatia a lista inteira: as posições das outras páginas ficam vazias.
         $todos = $total > 0 ? array_fill(0, $total, null) : [];
         foreach ($itens as $i => $item) {
             $todos[$inicio + $i] = $item;

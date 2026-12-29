@@ -3,6 +3,8 @@
 ## 1.0.0
 
 - Módulo `chamado` registrado sozinho no painel (`app-backend`) ao instalar pelo Composer: início, chamados, manuais e vídeo-aulas.
+- Manuais e vídeo-aulas com página própria (`view`).
+- Telas para Bootstrap 4 e 5, sem depender do AdminLTE nem de configuração.
 - Tela própria de configuração, que testa a conexão antes de salvar.
 - Widget `Produtos`, com os vídeos de apresentação dos produtos da Dynamika.
 - Cliente da API com token em cache por conta, novo login quando o token é recusado e página de aviso quando a API está fora do ar.

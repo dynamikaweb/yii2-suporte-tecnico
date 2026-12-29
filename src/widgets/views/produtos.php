@@ -2,11 +2,6 @@
 
 use yii\helpers\Html;
 
-/** @var yii\web\View $this */
-/** @var string $id */
-/** @var string $titulo */
-/** @var array $produtos */
-
 $this->registerCss("
     .st-produtos { margin: 30px 0; }
     .st-produtos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
@@ -48,7 +43,7 @@ $this->registerJs("
 ?>
 
 <section class="st-produtos" id="<?= $id ?>">
-    <h4 class="font-weight-bold mb-3"><?= Html::encode($titulo) ?></h4>
+    <h4 class="font-weight-bold fw-bold mb-3"><?= Html::encode($titulo) ?></h4>
     <div class="st-produtos-lista">
         <?php foreach ($produtos as $produto): ?>
             <article class="st-produto">
@@ -62,7 +57,7 @@ $this->registerJs("
                     ]) ?>
                 <?php endif; ?>
                 <div class="st-produto-texto">
-                    <h5 class="font-weight-bold"><?= Html::encode($produto['nome']) ?></h5>
+                    <h5 class="font-weight-bold fw-bold"><?= Html::encode($produto['nome']) ?></h5>
                     <?php if (!empty($produto['resumo'])): ?>
                         <p><?= Html::encode($produto['resumo']) ?></p>
                     <?php endif; ?>

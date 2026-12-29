@@ -11,9 +11,6 @@ use yii\filters\AccessControl;
 use yii\helpers\Html;
 use yii\web\Controller;
 
-/**
- * @property-read \dynamikasolucoesweb\suporte\Module $module
- */
 abstract class BaseController extends Controller
 {
     public function behaviors()
@@ -47,6 +44,13 @@ abstract class BaseController extends Controller
         }
     }
 
+    public function render($view, $params = [])
+    {
+        $this->view->registerCss(file_get_contents(dirname(__DIR__) . '/assets/suporte.css'), [], 'st-suporte');
+
+        return parent::render($view, $params);
+    }
+
     protected function suporte(): SuporteTecnico
     {
         return $this->module->getSuporte();
@@ -71,9 +75,6 @@ abstract class BaseController extends Controller
         return $this->suporte()->$metodo($filtro->attributes + ['page' => Yii::$app->request->get('page')]) + ['filtro' => $filtro];
     }
 
-    /**
-     * @return string[] erros da API, um por item (vêm como lista ou agrupados por campo)
-     */
     protected function erros(array $r, string $padrao): array
     {
         $erros = [];

@@ -3,7 +3,7 @@ dynamikasolucoesweb/yii2-suporte-tecnico
 
 Suporte Técnico da Dynamika para painéis Yii2 advanced: abrir e acompanhar chamados (com anexos), avisos, manuais, vídeo-aulas e produtos, tudo pela API da Dynamika.
 
-Requer PHP 8.0+, Yii 2.0.14+ e um painel com Bootstrap 4 e Font Awesome 5.
+Requer PHP 8.0+, Yii 2.0.14+ e um painel com Bootstrap 4 ou 5 e Font Awesome 5.
 
 ## Instalação
 
@@ -29,7 +29,9 @@ O módulo só é registrado no aplicativo de id `app-backend`. Para outro id, em
 | `/chamado/inicio/index` | Início: avisos, chamados em aberto e produtos |
 | `/chamado/chamado/index` | Chamados |
 | `/chamado/manual/index` | Manuais |
+| `/chamado/manual/view?id=1` | Manual, com o PDF na página |
 | `/chamado/video-aula/index` | Vídeo-aulas |
+| `/chamado/video-aula/view?id=1` | Vídeo-aula, com o vídeo na página |
 | `/chamado/configuracao/index` | Configuração |
 
 O menu do painel é do projeto: inclua nele os links que quiser.
@@ -83,6 +85,8 @@ $suporte = Yii::$app->getModule('chamado')->suporte;
 $suporte->inicio();
 $suporte->chamados(['q' => 'erro', 'page' => 2]);
 $suporte->chamado(123);                       // null se a conta não tem esse chamado
+$suporte->manual(11);                          // null se não existe ou não é da conta
+$suporte->videoAula(7);
 $suporte->responder(123, '<p>Segue o print.</p>', $arquivos);
 $suporte->produtos();
 ```

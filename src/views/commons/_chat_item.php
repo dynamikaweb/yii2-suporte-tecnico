@@ -3,9 +3,6 @@
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 
-/** @var yii\web\View $this */
-/** @var array $mensagem */
-
 $msg = (array) $mensagem;
 
 $isSuporte = !empty($msg['is_suporte']);

@@ -4,11 +4,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
 
-/** @var yii\web\View $this */
-/** @var array $chamado */
-/** @var array $mensagens */
-/** @var string|int $id */
-
 $id = $chamado['id'] ?? $id ?? null;
 $mensagens = $chamado['mensagens'] ?? $mensagens ?? [];
 $status = $chamado['status'] ?? 'Aberto';
@@ -258,8 +253,8 @@ $this->registerJs("
 
 <div class="card card-outline card-info shadow-sm chamado-chat-card">
     <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-        <h6 class="card-title font-weight-bold text-dark mb-0">
-            <i class="fas fa-comments text-info mr-2"></i> Histórico de Mensagens
+        <h6 class="card-title font-weight-bold fw-bold text-dark mb-0">
+            <i class="fas fa-comments text-info mr-2 me-2"></i> Histórico de Mensagens
         </h6>
     </div>
     <div id="chamado-chat-body-<?= $id ?>" class="card-body chamado-chat-body">
@@ -280,9 +275,9 @@ $this->registerJs("
                 <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken) ?>
                 <input type="hidden" name="id_chamado" value="<?= $id ?>">
                 <div id="file-preview-<?= $id ?>" class="mb-2" style="display: none;">
-                    <span class="badge badge-light border text-info px-2 py-1">
-                        <i class="fas fa-paperclip mr-1"></i> <span id="file-name-<?= $id ?>"></span>
-                        <button type="button" class="btn btn-link btn-xs text-danger ml-1 p-0" id="btn-remove-file-<?= $id ?>">
+                    <span class="badge badge-light bg-light border text-info px-2 py-1">
+                        <i class="fas fa-paperclip mr-1 me-1"></i> <span id="file-name-<?= $id ?>"></span>
+                        <button type="button" class="btn btn-link btn-sm text-danger ml-1 ms-1 p-0" id="btn-remove-file-<?= $id ?>">
                             <i class="fas fa-times"></i>
                         </button>
                     </span>
@@ -296,15 +291,15 @@ $this->registerJs("
                     </div>
                     <input type="text" name="descricao" class="form-control" placeholder="Digite sua resposta..." required autocomplete="off">
                     <div class="input-group-append">
-                        <button type="submit" class="btn btn-info font-weight-bold px-4">
-                            <i class="fas fa-paper-plane mr-1"></i> Enviar
+                        <button type="submit" class="btn btn-info font-weight-bold fw-bold px-4">
+                            <i class="fas fa-paper-plane mr-1 me-1"></i> Enviar
                         </button>
                     </div>
                 </div>
             </form>
         <?php else: ?>
             <div class="text-center text-muted small py-1">
-                <i class="fas fa-lock mr-1"></i> Este chamado foi finalizado e não aceita novas respostas.
+                <i class="fas fa-lock mr-1 me-1"></i> Este chamado foi finalizado e não aceita novas respostas.
             </div>
         <?php endif; ?>
     </div>

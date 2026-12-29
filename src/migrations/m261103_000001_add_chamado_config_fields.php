@@ -4,7 +4,6 @@ use yii\db\Migration;
 
 class m261103_000001_add_chamado_config_fields extends Migration
 {
-
     protected $tableName = '{{%configuracao}}';
 
     public function safeUp()

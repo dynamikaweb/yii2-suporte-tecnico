@@ -5,9 +5,6 @@ namespace dynamikasolucoesweb\suporte;
 use Yii;
 use yii\db\Query;
 
-/**
- * @property-read SuporteTecnico $suporte
- */
 class Module extends \yii\base\Module
 {
     const ID = 'chamado';
@@ -16,19 +13,10 @@ class Module extends \yii\base\Module
 
     public $defaultRoute = 'inicio';
 
-    /**
-     * @var array|callable|null ['url' => ..., 'login' => ..., 'senha' => ...]. Nulo usa a tabela configuracao.
-     */
     public $credenciais;
 
-    /**
-     * @var string view com o editor de texto do projeto; recebe $form, $model e $attribute
-     */
     public $editor = '@app/views/commons/_textEditor.php';
 
-    /**
-     * @var callable|null function ($identity): bool. Nulo libera a configuração para quem tem is_admin.
-     */
     public $podeConfigurar;
 
     public $timeout = 15;

@@ -6,16 +6,10 @@ use dynamikasolucoesweb\suporte\Module;
 use Yii;
 use yii\base\Widget;
 
-/**
- * Produtos da Dynamika com vídeo de apresentação. Sem produtos ou com a API fora do ar, não mostra nada.
- */
 class Produtos extends Widget
 {
     public $titulo = 'Conheça nossos produtos';
 
-    /**
-     * @var array|null nulo consulta a API, com cache
-     */
     public $produtos;
 
     public function run()

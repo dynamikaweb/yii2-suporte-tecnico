@@ -1,13 +1,9 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\ActiveForm;
 use yii\widgets\LinkPager;
-
-/** @var yii\web\View $this */
-/** @var dynamikasolucoesweb\suporte\models\Filtro $filtro */
-/** @var yii\data\ArrayDataProvider $dataProvider */
-/** @var array $categorias */
 
 $this->title = 'Vídeo Aulas';
 $this->params['breadcrumbs'][] = ['label' => 'Suporte Técnico', 'url' => ['inicio/index']];
@@ -141,24 +137,14 @@ $this->registerCss("
     }
 ");
 
-$this->registerJs("
-    $('.modal').on('hidden.bs.modal', function () {
-        let video = $(this).find('video.js-video-player')[0];
-        if (video) {
-            video.pause();
-            video.currentTime = 0;
-        }
-    });
-");
-
 $videos = $dataProvider->getModels();
 ?>
 
 <div class="video-aula-index">
     <div class="card card-outline card-info shadow-sm mb-4">
         <div class="card-header">
-            <h5 class="card-title font-weight-bold text-dark mb-0">
-                <i class="fas fa-filter mr-1 text-info"></i> Filtrar Conteúdos
+            <h5 class="card-title font-weight-bold fw-bold text-dark mb-0">
+                <i class="fas fa-filter mr-1 me-1 text-info"></i> Filtrar Conteúdos
             </h5>
         </div>
         <div class="card-body">
@@ -183,14 +169,14 @@ $videos = $dataProvider->getModels();
                     <div class="col-md-4 mb-3 mb-md-0">
                         <?= Html::activeDropDownList($filtro, 'categoria', $categorias, [
                             'prompt' => 'Todas as Categorias',
-                            'class' => 'form-control custom-select',
+                            'class' => 'form-control custom-select form-select',
                             'id' => 'categoria',
                         ]) ?>
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
                         <div class="btn-group w-100">
-                            <?= Html::submitButton('<i class="fas fa-filter mr-1"></i> Filtrar', ['class' => 'btn btn-info']) ?>
-                            <?= Html::a('<i class="fas fa-times text-muted"></i>', ['index'], ['class' => 'btn btn-default', 'title' => 'Limpar Filtros']) ?>
+                            <?= Html::submitButton('<i class="fas fa-filter mr-1 me-1"></i> Filtrar', ['class' => 'btn btn-info font-weight-bold fw-bold text-nowrap px-2']) ?>
+                            <?= Html::a('<i class="fas fa-times"></i>', ['index'], ['class' => 'btn btn-secondary', 'title' => 'Limpar Filtros']) ?>
                         </div>
                     </div>
                 </div>
@@ -198,10 +184,10 @@ $videos = $dataProvider->getModels();
         </div>
     </div>
     <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="margin-top: 40px;">
-        <h4 class="font-weight-bold text-dark mb-0 d-flex align-items-center">
-            <i class="fas fa-film text-success mr-2"></i> Biblioteca de Vídeo Aulas
+        <h4 class="font-weight-bold fw-bold text-dark mb-0 d-flex align-items-center">
+            <i class="fas fa-film text-success mr-2 me-2"></i> Biblioteca de Vídeo Aulas
         </h4>
-        <span class="badge badge-secondary px-3 py-2 font-weight-normal">
+        <span class="badge badge-secondary bg-secondary px-3 py-2 font-weight-normal fw-normal">
             Total: <?= $dataProvider->getTotalCount() ?> vídeos encontrados
         </span>
     </div>
@@ -211,7 +197,6 @@ $videos = $dataProvider->getModels();
                 <?php
                     $nomeCategoria = $video['nome_categoria'] ?? null;
                     $capaUrl = !empty($video['imagem_capa_url']) ? $video['imagem_capa_url'] : null;
-                    $modalId = 'modalVideo' . $video['id'];
                     $moduloNome = Html::encode($video['modulo'] ?? '');
                 ?>
                 <div class="col-md-6 col-lg-3 mb-4">
@@ -225,57 +210,26 @@ $videos = $dataProvider->getModels();
                                 </div>
                             <?php endif; ?>
                             <?php if ($nomeCategoria): ?>
-                                <span class="badge badge-dark position-absolute style-cat-badge shadow-sm">
-                                    <i class="fas fa-folder text-warning mr-1"></i> <?= Html::encode($nomeCategoria) ?>
+                                <span class="badge badge-dark bg-dark position-absolute style-cat-badge shadow-sm">
+                                    <i class="fas fa-folder text-warning mr-1 me-1"></i> <?= Html::encode($nomeCategoria) ?>
                                 </span>
                             <?php endif; ?>
-                            <a href="#" class="thumb-overlay d-flex align-items-center justify-content-center text-decoration-none" data-toggle="modal" data-target="#<?= $modalId ?>">
+                            <a href="<?= Url::to(['view', 'id' => $video['id']]) ?>" class="thumb-overlay d-flex align-items-center justify-content-center text-decoration-none" aria-label="Assistir: <?= $moduloNome ?>">
                                 <div class="play-btn-circle">
                                     <i class="fas fa-play"></i>
                                 </div>
                             </a>
                         </div>
                         <div class="card-body p-3 d-flex flex-column">
-                            <div class="text-muted small font-weight-bold text-uppercase mb-1">
-                                <i class="fas fa-cubes text-info mr-1"></i> Módulo: <?= $moduloNome ?>
+                            <div class="text-muted small font-weight-bold fw-bold text-uppercase mb-1">
+                                <i class="fas fa-cubes text-info mr-1 me-1"></i> Módulo: <?= $moduloNome ?>
                             </div>
-                            <h6 class="font-weight-bold text-dark card-title-text mb-3">
+                            <h6 class="font-weight-bold fw-bold text-dark card-title-text mb-3">
                                 Vídeo Aula: <?= $moduloNome ?>
                             </h6>
-                            <button type="button" class="btn btn-success btn-sm btn-block rounded-pill font-weight-bold mt-auto" data-toggle="modal" data-target="#<?= $modalId ?>">
-                                <i class="fas fa-play-circle mr-1"></i> Assistir Aula
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal fade" id="<?= $modalId ?>" tabindex="-1" role="dialog" aria-hidden="true">
-                    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header bg-success text-white">
-                                <h5 class="modal-title font-weight-bold">
-                                    <i class="fas fa-video mr-1"></i> Vídeo Aula - <?= $moduloNome ?>
-                                </h5>
-                                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Fechar">
-                                    <span aria-hidden="true">×</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <div class="embed-responsive embed-responsive-16by9 bg-dark rounded mb-3 shadow">
-                                    <video class="embed-responsive-item js-video-player" controls preload="metadata">
-                                        <source src="<?= Html::encode($video['video_url'] ?? '') ?>" type="video/mp4">
-                                        Seu navegador não suporta a exibição de vídeos HTML5.
-                                    </video>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center text-muted small">
-                                    <span><i class="fas fa-cubes mr-1"></i> <strong>Módulo:</strong> <?= $moduloNome ?></span>
-                                    <?php if ($nomeCategoria): ?>
-                                        <span><i class="fas fa-folder mr-1"></i> <strong>Categoria:</strong> <?= Html::encode($nomeCategoria) ?></span>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-                            </div>
+                            <a href="<?= Url::to(['view', 'id' => $video['id']]) ?>" class="btn btn-success btn-sm w-100 rounded-pill font-weight-bold fw-bold mt-auto">
+                                <i class="fas fa-play-circle mr-1 me-1"></i> Assistir Aula
+                            </a>
                         </div>
                     </div>
                 </div>
