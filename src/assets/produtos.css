@@ -1,0 +1,23 @@
+.st-produtos { margin: 0 0 30px; }
+.st-produtos-titulo { margin: 0 0 14px; font-weight: 700; }
+.st-produtos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.st-produto { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.st-produto-thumb { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px; background: #1e293b; }
+.st-produto-thumb img, .st-produto-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.st-produto-play { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 18px; }
+.st-produto:hover .st-produto-play { background: #000; }
+.st-produto:focus { outline: none; }
+.st-produto:focus-visible .st-produto-thumb { outline: 3px solid #17a2b8; outline-offset: 2px; }
+.st-produto-nome { display: block; margin-top: 8px; font-weight: 700; }
+.st-janela { width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 10px; background: #fff; color: #212529; }
+.st-produtos-popup { width: min(760px, calc(100vw - 32px)); }
+.st-janela::backdrop { background: rgba(0, 0, 0, .7); }
+.st-janela-corpo { padding: 18px; }
+.st-janela-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-size: 1.15rem; }
+.st-janela-x { padding: 0 6px; border: 0; background: none; color: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.st-janela-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #dee2e6; }
+.st-janela-rodape label { margin: 0; font-weight: 400; cursor: pointer; }
+.st-produto-video video { display: block; width: 100%; max-height: 65vh; background: #000; }
+.st-produto-video p { margin: 14px 0 0; }
+.st-produto-video a { display: inline-block; margin-top: 8px; }
+.st-produto-video [hidden] { display: none; }

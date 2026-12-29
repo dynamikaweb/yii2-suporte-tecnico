@@ -80,6 +80,8 @@ $this->registerCss("
         </div>
     <?php endif; ?>
 
+    <?= Produtos::widget(['produtos' => $produtos]) ?>
+
     <div class="row mb-3">
         <div class="col-lg-3 col-6 mb-3">
             <a href="#" class="text-decoration-none text-white" data-toggle="modal" data-bs-toggle="modal" data-target="#modalNovoChamado" data-bs-target="#modalNovoChamado">
@@ -226,8 +228,6 @@ $this->registerCss("
             </div>
         <?php endif; ?>
     </div>
-
-    <?= Produtos::widget(['produtos' => $produtos]) ?>
 </div>
 
 <?= $this->render('../commons/_modal_create', [

@@ -12,6 +12,10 @@ class Produtos extends Widget
 
     public $produtos;
 
+    public $popup = false;
+
+    public $popupIntervalo = 15;
+
     public function run()
     {
         if ($this->produtos === null) {
@@ -19,6 +23,15 @@ class Produtos extends Widget
             $this->produtos = $modulo instanceof Module ? $modulo->getSuporte()->produtos() : [];
         }
 
-        return $this->produtos ? $this->render('produtos', ['id' => $this->getId(), 'titulo' => $this->titulo, 'produtos' => $this->produtos]) : '';
+        $produtos = array_filter($this->produtos, fn ($produto) => !empty($produto['video_url']));
+
+        return $produtos ? $this->render('produtos', [
+            'id' => $this->getId(),
+            'titulo' => $this->titulo,
+            'produtos' => $produtos,
+            'popup' => $this->popup,
+            'intervalo' => max(0, (int) $this->popupIntervalo),
+            'usuario' => Yii::$app->user->id,
+        ]) : '';
     }
 }

@@ -38,11 +38,19 @@ O menu do painel é do projeto: inclua nele os links que quiser.
 
 ## Produtos na tela inicial do painel
 
-Em `backend/views/site/index.php`:
+Em `backend/views/site/index.php`, no lugar em que a lista deve aparecer:
 
 ```php
-<?= \dynamikasolucoesweb\suporte\widgets\Produtos::widget() ?>
+<?= \dynamikasolucoesweb\suporte\widgets\Produtos::widget(['popup' => true]) ?>
 ```
+
+A lista mostra só a thumb de cada vídeo, e o clique abre o vídeo. Sem thumb cadastrada, aparece um quadro do próprio vídeo.
+
+- `popup`: ao abrir a página, mostra os produtos numa janela. Padrão: `false`.
+- `popupIntervalo`: dias até a janela aparecer de novo. Padrão: `15`.
+- `titulo`: título da lista e da janela.
+
+Quem marca "Não quero mais visualizar" não vê mais a janela. A escolha vale por usuário e fica guardada no navegador.
 
 A lista fica em cache por 1 hora. Sem produtos, sem configuração ou com a API fora do ar, o widget não mostra nada.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Lista de produtos só com a thumb do vídeo; o nome, o resumo e o link aparecem ao abrir o vídeo.
+- Produtos no topo do início do suporte.
+- Widget `Produtos` com `popup`: janela com os produtos ao abrir o painel, a cada 15 dias (`popupIntervalo`), com a opção "Não quero mais visualizar".
+
 ## 1.0.0
 
 - Módulo `chamado` registrado sozinho no painel (`app-backend`) ao instalar pelo Composer: início, chamados, manuais e vídeo-aulas.
