@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Sempre 3 produtos por linha no computador, em qualquer largura de tela; 2 no tablet e na janela, 1 no celular.
+
 ## 1.1.2
 
 - Thumbs maiores: 3 por linha no computador, 2 na janela e 1 no celular.
