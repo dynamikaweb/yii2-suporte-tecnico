@@ -1,0 +1,28 @@
+{
+    "name": "dynamikasolucoesweb/yii2-suporte-tecnico",
+    "description": "Suporte Técnico da Dynamika para painéis Yii2: chamados, avisos, manuais, vídeo-aulas e produtos pela API da Dynamika.",
+    "type": "yii2-extension",
+    "keywords": ["dynamika", "yii2", "suporte", "chamados"],
+    "license": "MIT",
+    "authors": [
+        { "name": "Dynamika Soluções Web" }
+    ],
+    "support": {
+        "issues": "https://github.com/dynamikaweb/yii2-suporte-tecnico/issues",
+        "source": "https://github.com/dynamikaweb/yii2-suporte-tecnico"
+    },
+    "require": {
+        "php": ">=8.0",
+        "ext-curl": "*",
+        "yiisoft/yii2": "~2.0.14",
+        "yiisoft/yii2-httpclient": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "dynamikasolucoesweb\\suporte\\": "src/"
+        }
+    },
+    "extra": {
+        "bootstrap": "dynamikasolucoesweb\\suporte\\Bootstrap"
+    }
+}
