@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4
+
+- 4 produtos por linha no computador, no início do painel e no início do suporte; 2 no tablet e na janela, 1 no celular.
+
 ## 1.1.3
 
 - Sempre 3 produtos por linha no computador, em qualquer largura de tela; 2 no tablet e na janela, 1 no celular.
